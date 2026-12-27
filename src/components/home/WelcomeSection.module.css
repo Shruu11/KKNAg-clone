@@ -1,0 +1,170 @@
+.welcome {
+  position: relative;
+  min-height: 992px;
+  padding: 170px 0 188px 207px;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.bgImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.panel {
+  position: relative;
+  z-index: 1;
+  width: 621px;
+  padding: 47px 37px 37px 36px;
+  color: var(--white);
+  background: var(--navy) url("/images/home/welcome-arrows.webp") no-repeat left 30px top 136px / 630px 363px;
+}
+
+/* Light-blue block on the top-left edge and white notch at the bottom-right corner. */
+.panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -79px;
+  width: 79px;
+  height: 99px;
+  background: #addeff;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 65px;
+  height: 70px;
+  background: var(--white);
+}
+
+.eyebrow {
+  font-family: var(--font-light);
+  font-size: 36px;
+  line-height: 40.68px;
+  letter-spacing: 0.3px;
+}
+
+.title {
+  margin-top: 10px;
+  font-family: var(--font-medium);
+  font-size: 35px;
+  line-height: 39.55px;
+}
+
+.body {
+  margin-top: 15px;
+  font-family: var(--font-regular);
+  font-size: 17px;
+  line-height: 30px;
+  letter-spacing: normal;
+}
+
+.cta {
+  margin-top: 60px;
+}
+
+.mobileImage {
+  display: none;
+}
+
+@media (max-width: 1399px) {
+  .welcome {
+    min-height: 964px;
+    padding-left: 156px;
+  }
+
+  .panel {
+    width: 649px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .welcome {
+    min-height: 0;
+    padding: 0;
+  }
+
+  .background {
+    display: none;
+  }
+
+  .eyebrow {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .panel {
+    width: 100%;
+    padding: 50px 30px 30px;
+    background-position: left -10px top 4px;
+    background-size: 720px 414px;
+  }
+
+  .panel::before,
+  .panel::after {
+    display: none;
+  }
+
+  .title {
+    margin-top: 14px;
+    font-size: 29px;
+    line-height: 36px;
+  }
+
+  .body {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 20.8px;
+    letter-spacing: 0.3px;
+  }
+
+  .cta {
+    margin-top: 24px;
+  }
+
+  .mobileImage {
+    display: block;
+  }
+
+  .mobileImage img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .panel {
+    padding: 34px 30px 30px;
+    background-position: left -10px top 190px;
+    background-size: 380px 219px;
+  }
+
+  .eyebrow {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .title {
+    margin-top: 14px;
+    font-size: 24px;
+    line-height: 25px;
+  }
+
+  .body {
+    font-size: 16px;
+    line-height: 21px;
+  }
+
+  .mobileImage img {
+    height: 213px;
+    object-fit: cover;
+  }
+}

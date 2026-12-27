@@ -1,0 +1,65 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-medium);
+  font-size: 48px;
+  line-height: 1.15;
+  letter-spacing: normal;
+}
+
+.eyebrow {
+  font-family: var(--font-light);
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  margin-bottom: 14px;
+}
+
+.title {
+  display: block;
+}
+
+.dark {
+  color: #000;
+}
+
+.dark .eyebrow {
+  color: var(--violet);
+}
+
+.light {
+  color: var(--white);
+}
+
+.center {
+  text-align: center;
+  align-items: center;
+}
+
+.left {
+  text-align: left;
+}
+
+@media (max-width: 1024px) {
+  .heading {
+    font-size: 30px;
+    line-height: 1.13;
+  }
+
+  .eyebrow {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .heading {
+    font-size: 24px;
+    line-height: 1.21;
+  }
+
+  .eyebrow {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+}

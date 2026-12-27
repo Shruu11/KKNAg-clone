@@ -1,0 +1,205 @@
+.section {
+  position: relative;
+  overflow: hidden;
+  color: var(--white);
+  background: #000;
+}
+
+.backgrounds {
+  position: absolute;
+  inset: 0;
+}
+
+.bg {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.bgActive {
+  opacity: 1;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  padding: 100px 113px 89px;
+}
+
+.heading {
+  line-height: 57.6px;
+}
+
+.heading > span:first-child {
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+.cta {
+  margin-top: 46px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 194px);
+  column-gap: 10px;
+  row-gap: 26px;
+  margin-top: 59px;
+}
+
+.tab {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 20px;
+  font-family: var(--font-medium);
+  font-size: 12px;
+  line-height: 14.64px;
+  letter-spacing: normal;
+  text-align: left;
+  color: var(--white);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.tab:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transition: filter 0.25s ease;
+}
+
+.tabActive,
+.tabActive:hover {
+  color: var(--navy);
+  background: var(--white);
+}
+
+.tabActive .icon {
+  filter: none;
+}
+
+.mobilePanel {
+  position: relative;
+  display: none;
+}
+
+@media (max-width: 1280px) {
+  .inner {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(6, minmax(0, 194px));
+  }
+}
+
+@media (max-width: 1024px) {
+  .inner {
+    padding: 37px 35px 28px;
+  }
+
+  .heading {
+    padding-left: 20px;
+    line-height: 36px;
+  }
+
+  .heading > span:first-child {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .cta {
+    margin: 34px 0 0 40px;
+  }
+
+  .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 10px;
+    margin-top: 44px;
+  }
+
+  .tab {
+    padding: 0 10px;
+    font-size: 14px;
+    line-height: 17.08px;
+    gap: 8px;
+  }
+}
+
+/* Phones: stacked pill list on black, with the photo under the open tab. */
+@media (max-width: 640px) {
+  .backgrounds {
+    display: none;
+  }
+
+  .inner {
+    padding: 50px 34px 73px;
+  }
+
+  .heading {
+    padding-left: 0;
+    line-height: 30px;
+  }
+
+  .heading > span:first-child {
+    font-size: 17px;
+  }
+
+  .cta {
+    margin: 14px 0 0;
+  }
+
+  .tabs {
+    grid-template-columns: 1fr;
+    row-gap: 21px;
+    margin-top: 65px;
+  }
+
+  .tab {
+    height: 44px;
+    padding: 0 10px;
+    gap: 16px;
+    font-size: 16px;
+    border-radius: 22px;
+    background: #1f1f1f;
+    backdrop-filter: none;
+  }
+
+  .tabActive,
+  .tabActive:hover {
+    background: var(--white);
+  }
+
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .mobilePanel {
+    position: relative;
+    display: block;
+    height: 140px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .mobilePanel img {
+    object-fit: cover;
+    object-position: 75% center;
+  }
+}

@@ -1,0 +1,229 @@
+.section {
+  padding: 79px 0 98px 137px;
+  background: linear-gradient(rgb(173, 222, 255) 0%, rgb(41, 43, 106) 100%);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-left: 3px;
+}
+
+.tab {
+  min-height: 45px;
+  padding: 0 34px;
+  font-family: var(--font-bold);
+  font-size: 20px;
+  line-height: 24px;
+  color: #000;
+  background: var(--white);
+  border-radius: 23px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.tab:hover {
+  color: var(--blue);
+}
+
+.tabActive,
+.tabActive:hover {
+  color: var(--white);
+  background: var(--navy);
+}
+
+.carousel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 63px;
+}
+
+.viewport {
+  --gap: 17px;
+  width: 1036px;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  gap: var(--gap);
+  transition: transform 0.6s ease;
+}
+
+.slide {
+  flex: 0 0 calc((100% - var(--gap) * 2) / 3);
+  display: flex;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 409px;
+  padding: 14px 16px 30px;
+  background: var(--white);
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 302 / 236;
+  overflow: hidden;
+}
+
+.thumb img {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .thumb img {
+  transform: scale(1.04);
+}
+
+.date {
+  margin-top: 26px;
+  font-family: var(--font-light);
+  font-size: 16px;
+  line-height: 20px;
+  color: #8f8f8f;
+}
+
+.title {
+  margin-top: 11px;
+  font-family: var(--font-bold);
+  font-size: 17px;
+  line-height: 23px;
+  letter-spacing: normal;
+  color: #000;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.readMore {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding-bottom: 1px;
+  font-family: var(--font-bold);
+  font-size: 16px;
+  line-height: 20px;
+  color: var(--blue);
+  border-bottom: 1px solid var(--blue);
+}
+
+.readMore:hover {
+  color: var(--blue-hover);
+  border-color: var(--blue-hover);
+}
+
+.next {
+  margin-left: 80px;
+}
+
+@media (max-width: 1399px) {
+  .section {
+    padding-bottom: 75px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .section {
+    padding-left: 60px;
+    padding-right: 60px;
+  }
+
+  .viewport {
+    flex: 1;
+    width: auto;
+  }
+
+  .next {
+    margin-left: 30px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 50px 20px 58px 33px;
+  }
+
+  .tabs {
+    gap: 16px;
+  }
+
+  .carousel {
+    margin-top: 32px;
+  }
+
+  .slide {
+    flex: 0 0 calc((100% - var(--gap)) / 2);
+  }
+
+  .card {
+    min-height: 382px;
+    padding: 14px 16px 20px;
+  }
+
+  .date {
+    margin-top: 20px;
+  }
+
+  .next {
+    margin-left: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 40px 17px 30px 25px;
+  }
+
+  .tabs {
+    flex-wrap: nowrap;
+    gap: 5px;
+    padding-left: 0;
+  }
+
+  .tab {
+    min-height: 48px;
+    padding: 0 18px;
+    font-size: 14px;
+    line-height: 14px;
+  }
+
+  .tab:first-child {
+    width: 114px;
+    padding: 0 14px;
+  }
+
+  .tab:nth-child(2) {
+    width: 104px;
+    padding: 0 20px;
+  }
+
+  .carousel {
+    margin-top: 23px;
+    padding-left: 5px;
+  }
+
+  .slide {
+    flex: 0 0 100%;
+  }
+
+  .card {
+    min-height: 0;
+    padding: 14px 16px 20px;
+  }
+
+  .next {
+    width: 28px;
+    height: 28px;
+    margin-left: 14px;
+  }
+
+  .next img {
+    width: 28px;
+    height: 28px;
+  }
+}

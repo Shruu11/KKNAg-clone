@@ -1,0 +1,342 @@
+.section {
+  background:
+    url("/images/home/testimonials/right-arrows.webp") no-repeat right 0 top 219px / 900px 470px,
+    url("/images/home/testimonials/paper-bg.webp") center / cover;
+  padding: 180px 0 101px;
+}
+
+.testimonials {
+  display: grid;
+  grid-template-columns: 494px 617px;
+  padding-left: 190px;
+}
+
+.heading {
+  line-height: 54.24px;
+}
+
+.heading > span:first-child {
+  margin-bottom: 6px;
+}
+
+.intro {
+  max-width: 420px;
+}
+
+.cta {
+  margin-top: 20px;
+}
+
+.slider {
+  position: relative;
+}
+
+.quote {
+  width: 467px;
+  /* Reserve the tallest slide's height so the section doesn't jump between quotes. */
+  min-height: 347px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.text {
+  font-family: var(--font-medium);
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.3px;
+}
+
+.readMore {
+  margin-top: 55px;
+  font-family: var(--font-medium);
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: 0.3px;
+  color: #000;
+}
+
+.readMore:hover {
+  color: var(--blue);
+}
+
+.author {
+  display: flex;
+  flex-direction: column;
+  margin-top: 23px;
+}
+
+.name {
+  font-family: var(--font-bold);
+  font-size: 17.6px;
+  line-height: 30.27px;
+  letter-spacing: 0.3px;
+}
+
+.role {
+  font-family: var(--font-medium);
+  font-size: 16px;
+  line-height: 20.8px;
+  letter-spacing: 0.3px;
+}
+
+.next {
+  position: absolute;
+  top: 125px;
+  right: 0;
+}
+
+.pager {
+  position: relative;
+  width: 606px;
+  margin-top: 8px;
+}
+
+.pagerViewport {
+  overflow: hidden;
+}
+
+.pagerTrack {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.pagerItem {
+  flex-shrink: 0;
+  display: flex;
+}
+
+.logo {
+  width: 104px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  padding-bottom: 6px;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.logo img {
+  width: 74px;
+  height: auto;
+  max-height: 53px;
+  object-fit: contain;
+}
+
+.logo:hover {
+  opacity: 1;
+}
+
+.logoActive {
+  border-bottom-color: #1e1e1e;
+  opacity: 1;
+  width: 74px;
+}
+
+.logoActive img {
+  width: 74px;
+}
+
+.pagerPrev,
+.pagerNext {
+  position: absolute;
+  top: 32px;
+  z-index: 1;
+  display: inline-flex;
+  opacity: 0.9;
+}
+
+.pagerPrev {
+  left: -24px;
+}
+
+.pagerNext {
+  right: 6px;
+}
+
+@media (max-width: 1280px) {
+  .testimonials {
+    padding-left: 80px;
+    grid-template-columns: 440px minmax(0, 617px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 50px 0 0;
+    background-position: left 0 top 200px, center;
+    background-size: 1000px 522px, cover;
+  }
+
+  .testimonials {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 35px;
+  }
+
+  .heading {
+    line-height: 33.9px;
+  }
+
+  .intro {
+    max-width: 230px;
+  }
+
+  .intro a {
+    white-space: nowrap;
+  }
+
+  .cta {
+    margin-top: 16px;
+  }
+
+  .slider {
+    padding: 30px 50px 0 11px;
+  }
+
+  .quote {
+    width: auto;
+    min-height: 277px;
+  }
+
+  .readMore {
+    margin-top: 20px;
+  }
+
+  .author {
+    margin-top: 26px;
+  }
+
+  .name {
+    font-size: 24px;
+    line-height: 41.28px;
+  }
+
+  .role {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .next {
+    top: 140px;
+    right: -16px;
+  }
+
+  .pager {
+    width: auto;
+    margin-top: 22px;
+  }
+
+  .logo {
+    width: 98px;
+  }
+
+  .logoActive,
+  .logoActive img {
+    width: 98px;
+  }
+
+  .logo img {
+    width: 98px;
+  }
+
+  .pagerPrev {
+    left: -26px;
+  }
+
+  .pagerNext {
+    right: -36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 50px;
+    background-position: left -280px top 420px, center;
+    background-size: 900px 470px, cover;
+  }
+
+  .testimonials {
+    padding: 0 28px 0 30px;
+  }
+
+  .intro {
+    max-width: none;
+  }
+
+  .cta {
+    margin-top: 14px;
+  }
+
+  .quote {
+    min-height: 346px;
+  }
+
+  .slider {
+    padding: 12px 34px 0 4px;
+  }
+
+  .text {
+    line-height: 24px;
+  }
+
+  .readMore {
+    margin-top: 0;
+  }
+
+  .author {
+    margin-top: 20px;
+  }
+
+  .name {
+    font-size: 16px;
+    line-height: 30px;
+  }
+
+  .role {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .next {
+    top: 46%;
+    right: -18px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .next img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .logo,
+  .logoActive {
+    width: 50px;
+    height: 52px;
+  }
+
+  .logo img,
+  .logoActive img {
+    width: 50px;
+  }
+
+  .pagerPrev {
+    left: -16px;
+    top: 16px;
+  }
+
+  .pagerNext {
+    right: -34px;
+    top: 16px;
+  }
+}

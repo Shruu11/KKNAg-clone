@@ -1,0 +1,187 @@
+.section {
+  padding-top: 40px;
+  padding-bottom: 35px;
+  scroll-margin-top: 80px;
+}
+
+.headingWrap {
+  max-width: 990px;
+  padding: 0 138px;
+  box-sizing: content-box;
+}
+
+.viewport {
+  --gap: 0px;
+  margin: 50px 34px 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #9b9b9b 38%, #3a3a3a 72%, #000000 100%);
+}
+
+.track {
+  display: flex;
+  gap: var(--gap);
+  transition: transform 0.6s ease;
+}
+
+.card {
+  position: relative;
+  flex: 1 1 0;
+  height: 558px;
+  overflow: hidden;
+  color: var(--white);
+}
+
+.image {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.active .image {
+  opacity: 1;
+}
+
+/* Darken the photo behind the copy */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.75) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.active::after {
+  opacity: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 225px 43px 70px;
+}
+
+.title {
+  font-family: var(--font-semibold);
+  font-size: 22px;
+  line-height: 26.4px;
+}
+
+.text {
+  margin-top: 29px;
+  font-family: var(--font-regular);
+  font-size: 16px;
+  line-height: 20.8px;
+  letter-spacing: 0.3px;
+}
+
+.button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (max-width: 1399px) {
+  .section {
+    padding-bottom: 24px;
+  }
+
+  .card {
+    height: 527px;
+  }
+
+  .content {
+    padding-top: 195px;
+  }
+
+  /* At laptop widths the original shows every product photo at once. */
+  .image,
+  .card::after {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1280px) {
+  .headingWrap {
+    padding: 0 80px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding-top: 30px;
+    padding-bottom: 20px;
+  }
+
+  .headingWrap {
+    max-width: 610px;
+    padding: 0 37px;
+  }
+
+  .viewport {
+    margin: 30px 30px 0;
+    background: none;
+  }
+
+  .card {
+    flex: 0 0 50%;
+    height: 433px;
+  }
+
+  .image {
+    opacity: 1;
+  }
+
+  .card::after {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0.7) 75%, rgba(0, 0, 0, 0.85) 100%);
+  }
+
+  .content {
+    justify-content: flex-end;
+    padding: 20px 20px 20px;
+  }
+
+  .title {
+    font-family: var(--font-bold);
+    font-size: 20.8px;
+    line-height: 24.96px;
+  }
+
+  .text {
+    margin-top: 16px;
+    font-family: var(--font-medium);
+    font-size: 16px;
+    line-height: 19.2px;
+  }
+
+  .button {
+    margin-top: 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-top: 30px;
+    padding-bottom: 2px;
+  }
+
+  .headingWrap {
+    padding: 0 30px;
+  }
+
+  .viewport {
+    margin: 30px 30px 0;
+  }
+
+  .card {
+    flex: 0 0 100%;
+    height: 386px;
+  }
+
+  .button {
+    margin-top: 12px;
+  }
+}

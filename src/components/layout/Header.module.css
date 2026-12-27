@@ -1,0 +1,320 @@
+/* The header sticks with the utility strip scrolled away, leaving the white main bar on top. */
+.header {
+  position: sticky;
+  top: -57px;
+  z-index: 100;
+}
+
+/* ---------- Utility strip ---------- */
+.topBar {
+  height: 57px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 48px 0 20px;
+}
+
+.topList {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topItem,
+.mainItem,
+.dropdown {
+  position: relative;
+}
+
+.topLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  font-family: var(--font-medium);
+  font-size: 18px;
+  line-height: 22px;
+  color: var(--white);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.topLink:hover,
+.topLink:focus-visible,
+.open > .topLink {
+  color: var(--sky);
+}
+
+/* ---------- Main bar ---------- */
+.mainBar {
+  position: relative;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  padding: 0 58px 0 70px;
+  background: var(--white);
+  transition: box-shadow 0.2s ease;
+}
+
+.stuck {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
+.logo img {
+  width: 164px;
+  height: 35px;
+}
+
+.mainNav {
+  margin-left: 26px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding-top: 13px;
+}
+
+.mainList {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.mainLink {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-bold);
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--navy);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  padding: 6px 0;
+  transition: color 0.2s ease;
+}
+
+.mainLink:hover,
+.mainLink:focus-visible,
+.open > .mainLink {
+  color: var(--blue);
+}
+
+.chevron {
+  margin-left: 9px;
+  transition: transform 0.2s ease;
+}
+
+.topLink .chevron {
+  margin-left: 0;
+}
+
+.open .chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Dropdown panels ---------- */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 200px;
+  padding: 0;
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-top: 3px solid var(--blue);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.open > .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.submenu a {
+  display: block;
+  padding: 12px 20px;
+  font-size: 14px;
+  line-height: 17px;
+  color: var(--body-dark);
+  white-space: nowrap;
+  border-bottom: 1px solid #ececec;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.submenu li:last-child a {
+  border-bottom: 0;
+}
+
+.submenu a:hover,
+.submenu a:focus-visible {
+  background: #f3f6fb;
+  color: var(--blue);
+}
+
+.topSubmenu {
+  top: calc(100% + 17px);
+}
+
+.topSubmenu a {
+  font-family: var(--font-medium);
+}
+
+/* The last utility menu opens leftwards so it stays inside the viewport. */
+.topList > li:last-child .submenu {
+  left: auto;
+  right: 0;
+  min-width: 158px;
+}
+
+.mainSubmenu {
+  top: calc(100% + 21px);
+  min-width: 251px;
+}
+
+.mainSubmenu a {
+  font-family: var(--font-bold);
+}
+
+.headerActions {
+  margin-left: auto;
+  padding-top: 3px;
+}
+
+.menuToggle {
+  display: none;
+  color: var(--nav-gray);
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobileActionBar {
+  display: none;
+}
+
+/* Narrow laptops: tighten the nav so it fits next to the actions. */
+@media (max-width: 1280px) {
+  .mainBar {
+    padding: 0 30px 0 40px;
+  }
+  .mainList {
+    gap: 14px;
+  }
+}
+
+/* ---------- Tablet & mobile: hamburger navigation ---------- */
+@media (max-width: 1024px) {
+  .header {
+    top: -53px;
+  }
+
+  .topBar {
+    height: 53px;
+    padding-right: 40px;
+  }
+
+  .topList {
+    gap: 10px;
+  }
+
+  .topLink {
+    font-size: 14px;
+    line-height: 17px;
+  }
+
+  .topSubmenu {
+    top: calc(100% + 18px);
+  }
+
+  .mainBar {
+    height: 53px;
+    padding: 0 59px 0 50px;
+  }
+
+  .logo img {
+    width: 84px;
+    height: 18px;
+  }
+
+  .mainNav {
+    display: none;
+  }
+
+  .headerActions {
+    padding-top: 0;
+    margin-right: 40px;
+  }
+
+  .menuToggle {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .topBar {
+    padding: 0 20px;
+    justify-content: flex-end;
+  }
+
+  .topList {
+    gap: 10px;
+  }
+
+  .topLink {
+    padding: 0;
+    font-size: 12px;
+    line-height: 15px;
+    gap: 3px;
+  }
+
+  .topSubmenu {
+    min-width: 183px;
+    left: auto;
+    right: 0;
+  }
+
+  .topSubmenu a {
+    font-size: 12px;
+  }
+
+  .mainBar {
+    height: 52px;
+    padding: 0 22px 0 20px;
+  }
+
+  .logo img {
+    width: 160px;
+    height: 34px;
+  }
+
+  .headerActions {
+    display: none;
+  }
+
+  .menuToggle {
+    margin-left: auto;
+  }
+
+  /* On phones the language / search / CTA controls live in a fixed bottom bar. */
+  .mobileActionBar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+  }
+}

@@ -1,0 +1,73 @@
+.accreditations {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 10px 0 20px;
+}
+
+.title {
+  font-family: var(--font-medium);
+  font-size: 48px;
+  line-height: 54.24px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 50px;
+}
+
+.item {
+  display: flex;
+  justify-content: center;
+}
+
+.item img {
+  width: 160px;
+  height: auto;
+  aspect-ratio: 1;
+  transition: transform 0.2s ease;
+}
+
+.item a:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 1024px) {
+  .accreditations {
+    padding: 0 16px 28px;
+  }
+
+  .title {
+    font-size: 30px;
+    line-height: 33.9px;
+  }
+
+  .grid {
+    margin-top: 26px;
+  }
+
+  .item img {
+    width: 96px;
+  }
+}
+
+@media (max-width: 640px) {
+  .accreditations {
+    padding: 0 30px 26px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 6px;
+    margin-top: 22px;
+  }
+
+  .item img {
+    width: 110px;
+  }
+}

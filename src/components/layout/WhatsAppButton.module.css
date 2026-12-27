@@ -1,0 +1,34 @@
+.whatsapp {
+  position: fixed;
+  right: 44px;
+  bottom: 36px;
+  z-index: 95;
+  display: block;
+  width: 138px;
+  height: 109px;
+  transition: transform 0.2s ease;
+}
+
+.whatsapp img {
+  width: 100%;
+  height: auto;
+}
+
+.whatsapp:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1024px) {
+  .whatsapp {
+    right: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .whatsapp {
+    right: 30px;
+    bottom: 84px;
+    width: 100px;
+    height: 79px;
+  }
+}
