@@ -6,8 +6,10 @@ import useCarousel from "@/lib/useCarousel";
 import usePerView from "@/lib/usePerView";
 import ServiceCard from "./ServiceCard";
 import styles from "./ServicesSection.module.css";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function ServicesSection() {
+  const { t } = useI18n();
   const perView = usePerView(3, { 640: 1, 1024: 2 });
   const isCarousel = perView < 3;
   const { index, pauseHandlers } = useCarousel(isCarousel ? services.items.length : 1, {
@@ -18,15 +20,15 @@ export default function ServicesSection() {
   return (
     <section className={styles.section} aria-labelledby="services-title">
       <div className={styles.headingWrap}>
-        <SectionHeading id="services-title" tone="light" eyebrow={services.eyebrow} title={services.title} className={styles.heading} />
+        <SectionHeading id="services-title" tone="light" eyebrow={t("services.eyebrow")} title={t("services.title")} className={styles.heading} />
       </div>
 
       <div className={styles.media}>
         <video className={styles.videoDesktop} src={services.video} autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-          Sorry, your browser doesn&apos;t support embedded videos.
+          {t("services.videoFallback")}
         </video>
         <video className={styles.videoMobile} src={services.mobileVideo} autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-          Sorry, your browser doesn&apos;t support embedded videos.
+          {t("services.videoFallback")}
         </video>
 
         <div className={styles.viewport} {...pauseHandlers}>

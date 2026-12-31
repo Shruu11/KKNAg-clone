@@ -7,11 +7,13 @@ import useCarousel from "@/lib/useCarousel";
 import usePerView from "@/lib/usePerView";
 import PostCard from "./PostCard";
 import styles from "./LatestUpdatesSection.module.css";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** "Latest Updates / Case Studies / Blogs" tabs, each a post carousel. */
 export default function LatestUpdatesSection() {
+  const { t } = useI18n();
   const [tabId, setTabId] = useState(updateTabs[0].id);
-  const tab = updateTabs.find((t) => t.id === tabId);
+  const tab = updateTabs.find(({ id }) => id === tabId);
   const perView = usePerView(3, { 640: 1, 1024: 2 });
   const positions = Math.max(tab.posts.length - perView + 1, 1);
   const { index, next, goTo } = useCarousel(positions);
@@ -22,20 +24,20 @@ export default function LatestUpdatesSection() {
   };
 
   return (
-    <section className={styles.section} aria-label="Latest Updates">
+    <section className={styles.section} aria-label={t("updates.title")}>
       <div className={styles.tabs} role="tablist">
-        {updateTabs.map((t) => (
+        {updateTabs.map(({ id }) => (
           <button
-            key={t.id}
+            key={id}
             type="button"
             role="tab"
-            id={`updates-tab-${t.id}`}
-            aria-selected={t.id === tabId}
+            id={`updates-tab-${id}`}
+            aria-selected={id === tabId}
             aria-controls="updates-panel"
-            className={`${styles.tab} ${t.id === tabId ? styles.tabActive : ""}`}
-            onClick={() => selectTab(t.id)}
+            className={`${styles.tab} ${id === tabId ? styles.tabActive : ""}`}
+            onClick={() => selectTab(id)}
           >
-            {t.label}
+            {t(`updates.tabs.${id}`)}
           </button>
         ))}
       </div>
@@ -54,7 +56,7 @@ export default function LatestUpdatesSection() {
             ))}
           </ul>
         </div>
-        <CircleArrowButton label="Next" onClick={next} className={styles.next} />
+        <CircleArrowButton label={t("common.next")} onClick={next} className={styles.next} />
       </div>
     </section>
   );

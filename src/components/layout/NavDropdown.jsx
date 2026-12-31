@@ -3,13 +3,15 @@
 import { useRef, useState } from "react";
 import { ChevronDown } from "@/components/common/Icons";
 import styles from "./Header.module.css";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Desktop dropdown: opens on hover, on click/tap and on keyboard focus; Escape closes it. */
 export default function NavDropdown({ item, variant }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   // A click right after hover-opening (mouse, or a tap's emulated mouseenter) should keep the menu open.
   const openedByHover = useRef(false);
-  const menuId = `menu-${variant}-${item.label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+  const menuId = `menu-${variant}-${item.key}`;
 
   return (
     <li
@@ -40,7 +42,7 @@ export default function NavDropdown({ item, variant }) {
           setOpen((o) => !o);
         }}
       >
-        {item.label}
+        {t(`nav.${item.key}`)}
         <ChevronDown size={variant === "top" ? 12 : 11} className={styles.chevron} />
       </button>
       <ul id={menuId} className={`${styles.submenu} ${styles[`${variant}Submenu`]}`}>
@@ -50,7 +52,7 @@ export default function NavDropdown({ item, variant }) {
               href={child.href}
               {...(child.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              {child.label}
+              {t(`nav.${child.key}`)}
             </a>
           </li>
         ))}

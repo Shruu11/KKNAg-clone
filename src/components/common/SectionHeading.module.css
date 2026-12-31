@@ -63,3 +63,41 @@
     margin-bottom: 6px;
   }
 }
+
+/* Large desktops: the original steps section headings up (64px titles, 36px eyebrows). */
+@media (min-width: 1701px) {
+  .heading {
+    font-size: 64px;
+    line-height: 1.13;
+  }
+
+  .eyebrow {
+    font-size: 36px;
+    margin-bottom: 19px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1900px) {
+  .heading {
+    font-size: 52.8px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1749px) {
+  .heading {
+    font-size: 54.4px;
+  }
+
+  .eyebrow {
+    font-size: 29px;
+  }
+}
+
+/* Devanagari and Tamil need room for marks above and below the line; Tamil words also run longer. */
+.title:is(:lang(mr), :lang(hi), :lang(ta)) {
+  line-height: 1.3;
+}
+
+.title:lang(ta) {
+  font-size: 0.75em;
+}

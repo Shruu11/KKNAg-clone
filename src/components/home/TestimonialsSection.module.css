@@ -1,4 +1,5 @@
 .section {
+  overflow-x: clip;
   background:
     url("/images/home/testimonials/right-arrows.webp") no-repeat right 0 top 219px / 900px 470px,
     url("/images/home/testimonials/paper-bg.webp") center / cover;
@@ -97,7 +98,7 @@
 
 .pager {
   position: relative;
-  width: 606px;
+  width: 566px;
   margin-top: 8px;
 }
 
@@ -113,38 +114,32 @@
 .pagerItem {
   flex-shrink: 0;
   display: flex;
+  padding-right: 10px;
 }
 
+/* Each logo fills its slide (minus slick's 10px gutter) at its natural aspect ratio. */
+/* As on kknag.com: inactive logos are greyscale; the current one is in colour and underlined. */
 .logo {
-  width: 104px;
-  height: 72px;
+  width: 100%;
+  min-height: 72px;
   display: flex;
   align-items: center;
   border-bottom: 3px solid transparent;
   padding-bottom: 6px;
-  opacity: 0.85;
-  transition: opacity 0.2s ease, border-color 0.2s ease;
 }
 
 .logo img {
-  width: 74px;
+  width: 100%;
   height: auto;
-  max-height: 53px;
-  object-fit: contain;
-}
-
-.logo:hover {
-  opacity: 1;
+  filter: grayscale(1);
 }
 
 .logoActive {
   border-bottom-color: #1e1e1e;
-  opacity: 1;
-  width: 74px;
 }
 
 .logoActive img {
-  width: 74px;
+  filter: none;
 }
 
 .pagerPrev,
@@ -161,7 +156,7 @@
 }
 
 .pagerNext {
-  right: 6px;
+  right: -25px;
 }
 
 @media (max-width: 1280px) {
@@ -232,21 +227,8 @@
   }
 
   .pager {
-    width: auto;
+    width: calc(100% + 50px);
     margin-top: 22px;
-  }
-
-  .logo {
-    width: 98px;
-  }
-
-  .logoActive,
-  .logoActive img {
-    width: 98px;
-  }
-
-  .logo img {
-    width: 98px;
   }
 
   .pagerPrev {
@@ -319,15 +301,12 @@
     height: 28px;
   }
 
-  .logo,
-  .logoActive {
-    width: 50px;
-    height: 52px;
+  .pager {
+    width: calc(100% + 33px);
   }
 
-  .logo img,
-  .logoActive img {
-    width: 50px;
+  .logo {
+    min-height: 52px;
   }
 
   .pagerPrev {
@@ -338,5 +317,182 @@
   .pagerNext {
     right: -34px;
     top: 16px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .pager {
+    margin-top: 16px;
+  }
+
+  .section {
+    min-height: 794px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .section {
+    min-height: 847px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pager {
+    margin-top: 8px;
+  }
+
+  .section {
+    min-height: 965px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .section {
+    padding-top: 156px;
+    padding-bottom: 77px;
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1399px) {
+  .section {
+    padding-bottom: 87px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .section {
+    padding: 192px 0 50px;
+  }
+}
+
+/* Large desktops (original ≥1701px band). */
+@media (min-width: 1701px) {
+  .section {
+    padding: 208px 0 70px;
+  }
+
+  .testimonials {
+    grid-template-columns: 651px 840px;
+    padding-left: 263px;
+  }
+
+  .heading {
+    line-height: 1.13;
+  }
+
+  .intro {
+    max-width: 560px;
+  }
+
+  .cta {
+    margin-top: 15px;
+  }
+
+  .quote {
+    width: 654px;
+  }
+
+  .text {
+    font-size: 24px;
+    line-height: 36px;
+  }
+
+  .readMore {
+    margin-top: 27px;
+  }
+
+  .author {
+    margin-top: 50px;
+  }
+
+  .name {
+    font-size: 24px;
+    line-height: 41.28px;
+  }
+
+  .role {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .pager {
+    width: 806px;
+  }
+
+  /* The original's arrows sit 195px in from the viewport's right edge. */
+  .next {
+    top: 215px;
+    right: -17px;
+  }
+
+  .pagerPrev,
+  .pagerNext {
+    top: 40px;
+  }
+}
+
+/*
+ * Original's 1701–1900px sub-band: narrower fluid columns, and the quote is vertically
+ * centred in a 420px box (.testimonial-content min-height) so "Read More" stays put.
+ */
+@media (min-width: 1701px) and (max-width: 1900px) {
+  .section {
+    padding: 130px 0 131px;
+  }
+
+  .testimonials {
+    /* Fluid like the original: quote column at 842px (1835) / 813px (1760). */
+    grid-template-columns: calc(38.7vw - 68px) calc(70.7vw - 654px);
+    padding-left: 200px;
+  }
+
+  .intro {
+    margin-top: 16px;
+  }
+
+  .text {
+    display: flex;
+    align-items: center;
+    min-height: 420px;
+  }
+
+  .quote {
+    width: calc(70.7vw - 654px);
+  }
+
+  .readMore {
+    margin-top: 0;
+  }
+
+  .pager {
+    width: calc(61.3vw - 332px);
+    margin-top: 50px;
+  }
+
+  .next {
+    top: 287px;
+    right: calc(9.4vw - 373px);
+  }
+
+  .pagerPrev,
+  .pagerNext {
+    top: 45px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1749px) {
+  .section {
+    padding-bottom: 118px;
+  }
+
+  .quote {
+    width: 576px;
+  }
+}
+
+/* The original breaks the title after "What Our" (a <br>) from tablet width up. */
+@media (min-width: 641px) {
+  .heading > span:last-child {
+    white-space: pre-line;
   }
 }

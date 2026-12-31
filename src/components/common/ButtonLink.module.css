@@ -31,3 +31,17 @@
     padding: 4px 10px;
   }
 }
+
+/* Large desktops: the original's primary CTAs step up to 24px. */
+@media (min-width: 1701px) {
+  .default {
+    font-size: 24px;
+  }
+}
+
+/* Tamil labels can be wider than a phone screen. */
+.button:lang(ta) {
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}

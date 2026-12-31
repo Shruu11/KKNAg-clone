@@ -6,12 +6,14 @@ import SectionHeading from "@/components/common/SectionHeading";
 import ButtonLink from "@/components/common/ButtonLink";
 import { industries } from "@/data/home";
 import styles from "./IndustriesSection.module.css";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /**
  * Industry tabs. Selecting a tab swaps the section's background photo
  * (on phones the photo opens beneath the selected tab instead).
  */
 export default function IndustriesSection() {
+  const { t } = useI18n();
   const [activeId, setActiveId] = useState(industries.items[0].id);
 
   return (
@@ -34,23 +36,24 @@ export default function IndustriesSection() {
         <SectionHeading
           id="industries-title"
           tone="light"
-          eyebrow={industries.eyebrow}
+          eyebrow={t("industries.eyebrow")}
           title={
             <>
-              {industries.title[0]}
+              {t("industries.titleLine1")}
               <br />
-              {industries.title[1]}
+              {t("industries.titleLine2")}
             </>
           }
           className={styles.heading}
         />
-        <ButtonLink href={industries.cta.href} className={styles.cta}>
-          {industries.cta.label}
+        <ButtonLink href={industries.href} className={styles.cta}>
+          {t("industries.cta")}
         </ButtonLink>
 
-        <div className={styles.tabs} role="tablist" aria-label="Industries">
+        <div className={styles.tabs} role="tablist" aria-label={t("industries.tabsLabel")}>
           {industries.items.map((item) => {
             const isActive = item.id === activeId;
+            const label = t(`industries.items.${item.id}.label`);
             return (
               <div key={item.id} className={styles.tabWrap}>
                 <button
@@ -61,12 +64,12 @@ export default function IndustriesSection() {
                   className={`${styles.tab} ${isActive ? styles.tabActive : ""}`}
                   onClick={() => setActiveId(item.id)}
                 >
-                  <Image src={item.icon} alt={item.iconAlt} width={35} height={35} className={styles.icon} />
-                  <span>{item.label}</span>
+                  <Image src={item.icon} alt={t(`industries.items.${item.id}.iconAlt`)} width={35} height={35} className={styles.icon} />
+                  <span>{label}</span>
                 </button>
                 {isActive && (
                   <div className={styles.mobilePanel} role="tabpanel" aria-labelledby={`industry-tab-${item.id}`}>
-                    <Image src={item.image} alt={`${item.label} Image`} fill sizes="(max-width: 640px) 90vw, 1px" />
+                    <Image src={item.image} alt={t("industries.imageAlt", { name: label })} fill sizes="(max-width: 640px) 90vw, 1px" />
                   </div>
                 )}
               </div>

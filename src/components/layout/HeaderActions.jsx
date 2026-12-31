@@ -2,18 +2,19 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { contactHref, languages } from "@/data/navigation";
+import { contactHref } from "@/data/navigation";
+import { locales } from "@/i18n/config";
 import styles from "./HeaderActions.module.css";
-
-const LANGUAGE_CODES = { EN: "en", HI: "hi", MR: "mr", TA: "ta" };
+import { useI18n } from "@/i18n/I18nProvider";
 
 /**
  * Language selector, search and "Get in Touch".
- * The original uses GTranslate; here non-English choices open the page in Google Translate.
+ * Choosing a language switches the whole site and is remembered for later visits.
  * Search submits to the original site's WordPress search.
  */
 export default function HeaderActions({ placement = "header" }) {
-  const [lang, setLang] = useState("EN");
+  const { locale, t, setLocale } = useI18n();
+  const current = locales.find((l) => l.code === locale);
   const [langOpen, setLangOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const searchInput = useRef(null);
@@ -35,12 +36,8 @@ export default function HeaderActions({ placement = "header" }) {
   }, []);
 
   const chooseLanguage = (code) => {
-    setLang(code);
     setLangOpen(false);
-    if (code !== "EN") {
-      const url = `https://translate.google.com/translate?sl=en&tl=${LANGUAGE_CODES[code]}&u=${encodeURIComponent(window.location.href)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
+    setLocale(code);
   };
 
   return (
@@ -51,21 +48,24 @@ export default function HeaderActions({ placement = "header" }) {
           className={styles.langButton}
           aria-haspopup="listbox"
           aria-expanded={langOpen}
-          aria-label={`Select Language, current ${lang}`}
+          aria-label={t("header.currentLanguage", { name: current.name })}
           onClick={() => {
             setLangOpen((o) => !o);
             setSearchOpen(false);
           }}
         >
-          {lang}
+          {current.short}
           <Image src="/icons/lang-caret.webp" alt="" width={12} height={10} className={langOpen ? styles.caretOpen : ""} />
         </button>
         {langOpen && (
-          <ul className={styles.langMenu} role="listbox" aria-label="Select Language">
-            {languages.map((code) => (
-              <li key={code} role="option" aria-selected={code === lang}>
-                <button type="button" onClick={() => chooseLanguage(code)}>
-                  {code}
+          <ul className={styles.langMenu} role="listbox" aria-label={t("header.selectLanguage")}>
+            <li className={styles.langLabel} role="presentation">
+              {t("header.selectLanguage")}
+            </li>
+            {locales.map(({ code, name }) => (
+              <li key={code} role="option" aria-selected={code === locale}>
+                <button type="button" lang={code} onClick={() => chooseLanguage(code)}>
+                  {name}
                 </button>
               </li>
             ))}
@@ -77,7 +77,7 @@ export default function HeaderActions({ placement = "header" }) {
         <button
           type="button"
           className={styles.searchButton}
-          aria-label="Search"
+          aria-label={t("header.search")}
           aria-expanded={searchOpen}
           onClick={() => {
             setSearchOpen((o) => !o);
@@ -89,16 +89,16 @@ export default function HeaderActions({ placement = "header" }) {
         {searchOpen && (
           <form className={styles.searchForm} action="https://kknag.com/" method="get" role="search">
             <label htmlFor={`search-${placement}`} className="visually-hidden">
-              Search
+              {t("header.search")}
             </label>
-            <input ref={searchInput} id={`search-${placement}`} name="s" type="search" placeholder="Search..." required />
-            <button type="submit">Search</button>
+            <input ref={searchInput} id={`search-${placement}`} name="s" type="search" placeholder={t("header.searchPlaceholder")} required />
+            <button type="submit">{t("header.search")}</button>
           </form>
         )}
       </div>
 
       <a href={contactHref} className={styles.cta}>
-        Get in Touch
+        {t("common.getInTouch")}
       </a>
     </div>
   );

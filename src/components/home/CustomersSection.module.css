@@ -1,43 +1,55 @@
 .customers {
   --per-view: 6;
+  /* One logo cell; percentages resolve against the row width. */
+  --cell: calc(100% / var(--per-view));
+  /* Original slick speed: 4000ms per logo (2000ms below 1200px), linear. */
+  --speed: 4s;
   position: relative;
-  padding: 47px 0 50px;
+  overflow-x: clip;
+  padding: 63px 0 55px;
 }
 
 .heading {
-  margin-bottom: 64px;
-}
-
-.rows {
-  border-top: 1px solid #e4e4e4;
+  margin-bottom: 92px;
 }
 
 .viewport {
   overflow: hidden;
-  border-bottom: 1px solid #e4e4e4;
+}
+
+.nudge {
+  transition: transform 0.6s ease;
 }
 
 .track {
   display: flex;
-  transition: transform 0.6s ease;
-  will-change: transform;
+  animation: logo-marquee calc(var(--count) * var(--speed)) linear infinite;
 }
 
+.reverse {
+  animation-direction: reverse;
+}
+
+@keyframes logo-marquee {
+  to {
+    transform: translateX(calc(var(--count) * var(--cell) * -1));
+  }
+}
+
+/* The logo artwork already includes its cell frame, so it fills the cell edge to edge. */
 .cell {
-  flex: 0 0 calc(100% / var(--per-view));
-  height: 106px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-right: 1px solid #e4e4e4;
-  background: var(--white);
+  flex: 0 0 var(--cell);
 }
 
 .cell img {
-  width: 190px;
-  height: 84px;
-  max-width: calc(100% - 32px);
-  object-fit: contain;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
 }
 
 /* Arrows sit off-canvas on the original; kept available for keyboard / screen-reader users. */
@@ -71,38 +83,98 @@
   right: 8px;
 }
 
-@media (max-width: 1399px) {
-  .cell {
-    height: 100px;
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .customers {
+    padding: 30px 0 39px;
+  }
+
+  .heading {
+    margin-bottom: 21px;
+    font-size: 34px;
+    line-height: 38.42px;
+  }
+
+  .heading > span:first-child {
+    margin-bottom: 0;
+    font-size: 34px;
+    line-height: 38.42px;
+  }
+
+  .heading > span:last-child {
+    font-size: 34px;
+    line-height: 38.42px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .customers {
+    --per-view: 4;
+    --speed: 2s;
   }
 }
 
 @media (max-width: 1024px) {
   .customers {
-    --per-view: 4;
-    padding: 0 30px 50px;
+    --cell: 190px;
+    padding: 24px 0 50px;
   }
 
   .heading {
-    margin-bottom: 30px;
+    margin-bottom: 35px;
   }
+}
 
-  .cell {
-    height: 82px;
+@media (min-width: 769px) and (max-width: 1024px) {
+  .customers {
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .customers {
+    padding-bottom: 35px;
   }
 }
 
 @media (max-width: 640px) {
   .customers {
     --per-view: 3;
-    padding: 0;
+    --cell: calc(100% / var(--per-view));
+    padding: 17px 0 49px;
   }
 
   .heading {
-    margin-bottom: 28px;
+    margin-bottom: 34px;
+  }
+}
+
+/* Large desktops (original ≥1701px band). */
+@media (min-width: 1701px) {
+  .customers {
+    padding: 83px 0 74px;
   }
 
-  .cell {
-    height: 54px;
+  .heading {
+    margin-bottom: 57px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1900px) {
+  .customers {
+    padding: 73px 0 70px;
+  }
+
+  .heading {
+    margin-bottom: 51px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1749px) {
+  .customers {
+    padding: 64px 0 52px;
+  }
+
+  .heading {
+    margin-bottom: 57px;
   }
 }

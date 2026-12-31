@@ -54,7 +54,7 @@
 
 @media (max-width: 640px) {
   .accreditations {
-    padding: 0 30px 26px;
+    padding: 0 30px 25px;
   }
 
   .title {
@@ -69,5 +69,53 @@
 
   .item img {
     width: 110px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .accreditations {
+    min-height: 224px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .grid {
+    margin-top: 37px;
+  }
+
+  .item img {
+    width: 140px;
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1399px) {
+  .grid {
+    margin-top: 47px;
+  }
+}
+
+/* Large desktops (original ≥1701px band). */
+@media (min-width: 1701px) {
+  .title {
+    font-size: 64px;
+    line-height: 72.32px;
+  }
+
+  .grid {
+    margin-top: 65px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1900px) {
+  .title {
+    font-size: 52.8px;
+    line-height: 59.664px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1749px) {
+  .title {
+    font-size: 54.4px;
+    line-height: 61.472px;
   }
 }

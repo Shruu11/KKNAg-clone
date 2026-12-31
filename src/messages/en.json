@@ -1,0 +1,311 @@
+{
+  "meta": {
+    "title": "K. K. Nag Private Limited | #KKraftingPolymerPossibilities",
+    "description": "Advanced polymer engineered products for critical applications: Expanded Polypropylene (EPP), Expanded Polystyrene (EPS) and Rotomould."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "getInTouch": "Get in Touch",
+    "knowMore": "Know More",
+    "readMore": "Read More",
+    "readLess": "Read Less",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "months": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  },
+  "nav": {
+    "careers": "Careers",
+    "contactUs": "Contact Us",
+    "ourPortals": "Our Portals",
+    "itServiceDesk": "IT Service Desk",
+    "mouldSanction": "Mould Sanction System",
+    "pisf": "PISF",
+    "resources": "Resources",
+    "blogs": "Blogs",
+    "caseStudies": "Case Studies",
+    "downloadCentre": "Download Centre",
+    "aboutUs": "About Us",
+    "cmdsDesk": "From the CMD’s Desk",
+    "companyOverview": "Company Overview",
+    "ourJourney": "Our Journey",
+    "cultureLeadership": "Culture and Leadership",
+    "ourCustomers": "Our Customers",
+    "csr": "Corporate Social Responsibility",
+    "thermocoleStory": "The Thermocole Story",
+    "products": "Products",
+    "epp": "Expanded Polypropylene (EPP)",
+    "eps": "Expanded Polystyrene (EPS)",
+    "rotomould": "Rotomould",
+    "services": "Services",
+    "endToEnd": "End-to-End Solutions",
+    "valueEngineering": "Value Engineering",
+    "assemblyServices": "Assembly Services",
+    "sustainability": "Sustainability Initiatives",
+    "leanGreen": "Lean and Green",
+    "recycole": "RecyCole",
+    "csrInitiatives": "CSR Initiatives",
+    "sustainabilityRecycole": "Sustainability - RecyCole",
+    "rotomoulding": "Rotomoulding",
+    "industries": "Industries",
+    "automotive": "Automotive",
+    "drone": "Drone",
+    "agriculture": "Agriculture",
+    "eppDunnage": "EPP Dunnage",
+    "customMould": "Custom Mould Manufacturing",
+    "quickLinks": "Quick Links",
+    "annualReturns": "Annual Returns",
+    "csrPolicy": "CSR Policy",
+    "pisfSubmission": "PISF Submission",
+    "pisfTracker": "PISF Tracker",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms & Conditions"
+  },
+  "header": {
+    "topMenu": "Top Menu",
+    "mainMenu": "Main Menu",
+    "mobileMenu": "Mobile Menu",
+    "toggleNavigation": "Toggle Navigation",
+    "openSubmenu": "Open submenu of {name}",
+    "closeSubmenu": "Close submenu of {name}",
+    "home": "K. K. Nag home",
+    "logoAlt": "KK NAG LOGO",
+    "selectLanguage": "Select Language",
+    "currentLanguage": "Select Language, current {name}",
+    "search": "Search",
+    "searchPlaceholder": "Search..."
+  },
+  "hero": {
+    "label": "Introduction",
+    "stats": {
+      "years": "Years of experience",
+      "customers": "Satisfied Customers",
+      "industries": "Industries Served"
+    },
+    "toggleMute": "Toggle mute",
+    "mute": "Mute",
+    "unmute": "Unmute"
+  },
+  "welcome": {
+    "eyebrow": "Welcome to K. K. Nag",
+    "title": "Advanced Polymer Engineered Products for Critical Applications",
+    "body": "For over six decades, process innovation has been a core strength of K. K. Nag Private Limited. From introducing ‘Thermocole’ as an effective packaging solution to developing advanced polypropylene foam moulded products for next-generation automobiles and drones, we have continued #KKraftingPolymerPossibilities through technical expertise, product design and in-house mould-making capabilities. Our focus on precision engineering and operational excellence enables us to create customised solutions that meet demanding performance requirements while contributing to a safer, more efficient and sustainable future.",
+    "cta": "About K. K. Nag",
+    "imageAlt": "K. K. Nag Banner Image"
+  },
+  "customers": {
+    "eyebrow": "Trusted By",
+    "title": "Our Esteemed Customers"
+  },
+  "accreditations": {
+    "title": "Our Accreditations",
+    "tisaxLink": "TISAX certificate (PDF)"
+  },
+  "affiliations": {
+    "title": "Our Affiliations"
+  },
+  "business": {
+    "eyebrow": "Our Business Lines",
+    "title": "Three Distinctive Business Lines, Using Foam and Rotational Moulding Processes",
+    "items": {
+      "epp": {
+        "title": "Expanded Polypropylene (EPP)",
+        "text": "We make versatile EPP products that have excellent energy absorption, impact resistance, thermal insulation and buoyancy properties. The Automotive, Dunnage and Drone industries prefer these products because of their multiuse nature.",
+        "alt": "Expanded-Polypropylene-EPP"
+      },
+      "eps": {
+        "title": "Expanded Polystyrene (EPS)",
+        "text": "Known for its excellent insulation properties, good compressive strength and chemical as well as bacterial resistance, EPS is the most sought-after material for the packaging of Consumer Durables, Agricultural and Marine produce and Pharmaceuticals.",
+        "alt": "Expanded Polystyrene (EPS) Product"
+      },
+      "rotomould": {
+        "title": "Rotomould",
+        "text": "Large hollow plastic products with complicated designs are best made of LLDPE or HDPE using the Rotomoulding process. We manufacture Storage Tanks, Fuel Tanks, Insulated Tubs for Fisheries, Squatting Slabs and customised industrial products.",
+        "alt": "rotational moulding products"
+      }
+    }
+  },
+  "industries": {
+    "eyebrow": "Industries we Serve",
+    "titleLine1": "A Broad and Varied",
+    "titleLine2": "Spectrum of Industries",
+    "cta": "Request A Call",
+    "tabsLabel": "Industries",
+    "imageAlt": "{name} Image",
+    "items": {
+      "acoustics": {
+        "label": "Acoustics",
+        "iconAlt": "Acoustic Industry"
+      },
+      "agriculture": {
+        "label": "Agriculture",
+        "iconAlt": "Agriculture Industry"
+      },
+      "automotive": {
+        "label": "Automotive",
+        "iconAlt": "Automotive Industry"
+      },
+      "defence": {
+        "label": "Defence",
+        "iconAlt": "Defence Industry"
+      },
+      "drone": {
+        "label": "Drone",
+        "iconAlt": "Drone Industry"
+      },
+      "earth-moving": {
+        "label": "Earth Moving Equipment",
+        "iconAlt": "Earthmoving Equipment Industry"
+      },
+      "marine": {
+        "label": "Marine",
+        "iconAlt": "Marine Industry"
+      },
+      "pharmaceuticals": {
+        "label": "Pharmaceuticals",
+        "iconAlt": "Pharmaceutical Industry"
+      },
+      "sanitation": {
+        "label": "Sanitation",
+        "iconAlt": "Sanitation Industry"
+      },
+      "solar": {
+        "label": "Solar",
+        "iconAlt": "Solar Industry"
+      },
+      "telecommunications": {
+        "label": "Telecommunications",
+        "iconAlt": "Telecom Industry"
+      },
+      "water-treatment": {
+        "label": "Water Treatment",
+        "iconAlt": "Water Treatment Industry"
+      }
+    }
+  },
+  "services": {
+    "eyebrow": "Our Services",
+    "title": "Meeting Every Demand",
+    "videoFallback": "Sorry, your browser doesn't support embedded videos.",
+    "items": {
+      "endToEnd": {
+        "title": "End-to-End Solutions",
+        "text": "‘One Stop Shop’ for all your needs. From Conceptualisation to End Product, we possess the skills and experience to deliver the right solution."
+      },
+      "valueEngineering": {
+        "title": "Value Engineering",
+        "text": "We continuously strive to optimise and standardise our customers’ requirements by value engineering their designs and products."
+      },
+      "assembly": {
+        "title": "Assembly",
+        "text": "We excel at producing complete assemblies so that our customers do not have to spend time and effort on these activities at their end."
+      }
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Customer Testimonials",
+    "title": "What Our\nCustomers Say",
+    "cta": "Read More Success Stories",
+    "next": "Next testimonial",
+    "showFrom": "Show testimonial from {name}",
+    "companyRepresentative": "Company Representative",
+    "items": {
+      "kamble": {
+        "excerpt": "\"We had an urgent requirement for a 2000-litre tank and visited K. K. Nag's Rotomoulding plant. Despite facing a VFD failure, the team ensured prompt support, quick production and timely dispatch in the shortest possible time. I was highly impressed with their initiative of immediately arranging and installing the VFD, which reflected their commitment to customer needs. Thanks to the entire K. K. Nag team for their dedicated efforts and...\"",
+        "full": "\"We had an urgent requirement for a 2000-litre tank and visited K. K. Nag's Rotomoulding plant. Despite facing a VFD failure, the team ensured prompt support, quick production and timely dispatch in the shortest possible time. I was highly impressed with their initiative of immediately arranging and installing the VFD, which reflected their commitment to customer needs. Thanks to the entire K. K. Nag team for their dedicated efforts and excellent service. Keep up the great work!\"",
+        "role": "Purchase Executive"
+      },
+      "khan": {
+        "excerpt": "\"We truly appreciate the care and effort put into ensuring the safe and secure loading of all 22 Gaia units. The team's proactive approach, meticulous loading and clear guidance to the driver on precautions showcases professionalism and commitment to preventing any damage in transit. This attention to detail gives us complete peace of mind and sets a benchmark for reliability. We are grateful for the continued support and partnership.\"",
+        "role": "Operations Head"
+      },
+      "mali": {
+        "excerpt": "\"We have been working with M/s K. K. Nag Private Limited for our agricultural LLDPE sprayer tanks requirements, and the experience has been exceptional. The team's depth of technical knowledge and their willingness to share valuable guidance on correct tank usage and maintenance have been truly beneficial for our operations. What stands out the most is their customer-centric approach from proactive communication to quick responses and customised solutions they have...\"",
+        "full": "\"We have been working with M/s K. K. Nag Private Limited for our agricultural LLDPE sprayer tanks requirements, and the experience has been exceptional. The team's depth of technical knowledge and their willingness to share valuable guidance on correct tank usage and maintenance have been truly beneficial for our operations. What stands out the most is their customer-centric approach from proactive communication to quick responses and customised solutions they have always ensured that our requirements are met efficiently and effectively. We look forward to continuing this strong partnership.\"",
+        "role": "Director"
+      },
+      "jain": {
+        "excerpt": "\"You and your company will come highly recommended for Technology, Quality, Response and Delivery. You'll certainly be my first choice for any Expanded Polystyrene (EPS) product that I need.\"",
+        "role": "Strategic Procurement Manager"
+      },
+      "rajesh": {
+        "excerpt": "\"Thanks for the great work your team have been doing! Your quality and delivery have been top notch, and we really appreciate it. Keep up the fantastic work!\"",
+        "role": "Procurement Manager"
+      },
+      "ifb": {
+        "excerpt": "\"As a trusted partner of K. K. Nag for over a decade, we’ve had the privilege of witnessing their unmatched expertise in delivering world-class EPP solutions. K. K. Nag has consistently set the standard for quality, innovation, and customer satisfaction in every aspect of their service. What truly sets them apart is their relentless commitment to our success. K. K. Nag doesn’t just meet expectations – they exceed them.\""
+      },
+      "nishanth": {
+        "excerpt": "\"Our partnership with K. K. Nag has been incredibly rewarding. Over the years, their unwavering commitment to quality, cost, and delivery has been evident in every interaction. Their dedication to meeting our requirements with passion and precision has been remarkable. Along with their timely support and expertise, we have consistently experienced high-level competence from them. I highly recommend K. K. Nag to any organisation seeking a reliable supplier partner.\"",
+        "role": "Assistant Manager – Procurement"
+      }
+    }
+  },
+  "sustainability": {
+    "eyebrow": "Sustainability Initiatives",
+    "title": "Our Products and Manufacturing Processes have Minimal Environmental Impact",
+    "arrowAlt": "Right arrow",
+    "features": {
+      "recyclable": {
+        "title": "100% Recyclable Material",
+        "text": "EPS and EPP can be recycled multiple times",
+        "iconAlt": "Recyclable"
+      },
+      "opex": {
+        "title": "K. K. Nag Operational Excellence",
+        "text": "All divisions Compete, Collaborate and Excel together",
+        "iconAlt": "KOpEx"
+      }
+    }
+  },
+  "updates": {
+    "title": "Latest Updates",
+    "tabs": {
+      "latest-update": "Latest Updates",
+      "case-studies": "Case Studies",
+      "blogs": "Blogs"
+    },
+    "posts": {
+      "rotomoulded-municipal-waste-bins-vs-metal-and-frp": "Rotomoulded Municipal Waste Bins: Why Cities Are Moving Away from Metal and FRP",
+      "polymer-solutions-battery-energy-storage-supply-chains": "How Polymer Solutions Support Battery and Energy Storage Supply Chains",
+      "engineered-protection-custom-epp-dunnage-for-automotive-sunroof-assemblies": "Engineered Protection: Custom EPP Dunnage for Automotive Sunroof Assemblies",
+      "epo-foam-lightweight-drone-components": "How EPO Supports Lightweight and Durable Drone Component Design",
+      "epp-protective-packaging-germany-d2c-brands": "Why D2C and E-Commerce Brands in Germany Are Considering EPP Protective Packaging",
+      "epp-solutions-mining-construction-equipment-cabins": "Role of EPP Solutions in Mining and Construction Equipment Cabins",
+      "hvac-duct-insulation-epp": "HVAC Duct Insulation Solutions: How EPP Supports Energy-Efficient Systems",
+      "rotomoulded-septic-tanks-bio-toilets-modern-sanitation": "Rotomoulded Septic Tanks and Bio-Toilets for Modern Sanitation",
+      "how-epp-improves-automotive-acoustics-nvh-performance": "How EPP Improves Automotive Acoustics and NVH Performance",
+      "calculate-savings-reusable-polymer-solutions": "How to Calculate Savings from Switching to Reusable Polymer Solutions",
+      "circularity-in-polymer-manufacturing": "How K. K. Nag Builds Circularity into Polymer Manufacturing",
+      "returnable-epp-dunnage-painted-automotive-parts": "Returnable EPP Dunnage for Class-A Painted Automotive Parts",
+      "track-tested-engineering-advancing-epp-cores-for-formula-racing": "Track-Tested Engineering: Advancing EPP Cores for Formula Racing",
+      "precision-in-every-detail-delivering-a-customised-3-metre-heavy-duty-floater": "Precision in Every Detail: Delivering a Customised 3-Metre Heavy-Duty Floater",
+      "tolerance-matters-advancing-tight-spec-eps-trays-for-explosive-safety": "Tolerance Matters: Advancing Tight-Spec EPS Trays for Explosive Safety",
+      "smart-design-meets-sustainability-reinventing-the-composter-bin": "Smart Design Meets Sustainability: Reinventing the Composter Bin",
+      "engineering-safety-custom-dunnage-for-high-value-lithium-ion-battery-packs": "Engineering Safety: Custom Dunnage for High-Value Lithium-Ion Battery Packs",
+      "engineering-led-packaging-export-ready-products": "How Engineering-Led Packaging Makes Industrial Products Export-Ready"
+    }
+  },
+  "footer": {
+    "copyright": "Copyrights © 2026 K. K. Nag Private Limited",
+    "rights": "All Rights Reserved",
+    "badgeAlt": "Great Place to Work Certified"
+  },
+  "whatsapp": {
+    "label": "Chat on WhatsApp",
+    "question": "Have a Question?",
+    "chat": "Chat on WhatsApp"
+  }
+}

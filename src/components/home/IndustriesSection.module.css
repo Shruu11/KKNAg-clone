@@ -67,10 +67,6 @@
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.tab:hover {
-  background: rgba(255, 255, 255, 0.22);
-}
-
 .icon {
   flex-shrink: 0;
   width: 35px;
@@ -88,6 +84,18 @@
 
 .tabActive .icon {
   filter: none;
+}
+
+/* Hover matches the selected tab; skipped on touch, where hover sticks after a tap. */
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--navy);
+    background: #fff;
+  }
+
+  .tab:hover .icon {
+    filter: none;
+  }
 }
 
 .mobilePanel {
@@ -201,5 +209,100 @@
   .mobilePanel img {
     object-fit: cover;
     object-position: 75% center;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .section {
+    min-height: 632px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .inner {
+    padding-bottom: 26px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    min-height: 1241px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .inner {
+    padding-top: 75px;
+    padding-bottom: 61px;
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1399px) {
+  .inner {
+    padding-bottom: 88px;
+  }
+}
+
+/* Large desktops (original ≥1701px band). */
+@media (min-width: 1701px) {
+  .inner {
+    padding: 185px 201px 128px;
+  }
+
+  .heading {
+    line-height: 1.2;
+  }
+
+  .heading > span:first-child {
+    font-size: 36px;
+  }
+
+  /* Each tab is 16% of the row, spread edge to edge, as in the original. */
+  .tabs {
+    grid-template-columns: repeat(6, 16%);
+    justify-content: space-between;
+    column-gap: 0;
+    margin-top: 131px;
+  }
+
+  .tab {
+    height: 75px;
+    font-size: 18px;
+    line-height: 21.96px;
+  }
+}
+
+@media (min-width: 1750px) and (max-width: 1900px) {
+  .inner {
+    padding: 148px 163px 174px;
+  }
+
+  .tabs {
+    margin-top: 122px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1749px) {
+  .inner {
+    padding: 124px 174px 150px;
+  }
+
+  .tabs {
+    margin-top: 114px;
+  }
+}
+
+/* Fit the longest Tamil industry names inside the tabs. */
+@media (min-width: 1025px) {
+  .tab:lang(ta) {
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+
+@media (min-width: 1701px) {
+  .tab:lang(ta) {
+    padding: 0 14px;
+    font-size: 15px;
   }
 }

@@ -1,7 +1,7 @@
-/* The header sticks with the utility strip scrolled away, leaving the white main bar on top. */
+/* As on kknag.com, the whole header — utility strip included — stays pinned while scrolling. */
 .header {
   position: sticky;
-  top: -57px;
+  top: 0;
   z-index: 100;
 }
 
@@ -55,11 +55,14 @@
   align-items: center;
   padding: 0 58px 0 70px;
   background: var(--white);
-  transition: box-shadow 0.2s ease;
-}
-
-.stuck {
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  /* Avada's layered header shadow, present whether or not the page is scrolled. */
+  box-shadow:
+    rgba(0, 0, 0, 0.04) 0 100px 80px 0,
+    rgba(0, 0, 0, 0.03) 0 41.778px 33.422px 0,
+    rgba(0, 0, 0, 0.02) 0 22.336px 17.869px 0,
+    rgba(0, 0, 0, 0.02) 0 12.522px 10.017px 0,
+    rgba(0, 0, 0, 0.02) 0 6.65px 5.32px 0,
+    rgba(0, 0, 0, 0.01) 0 2.767px 2.214px 0;
 }
 
 .logo {
@@ -217,9 +220,6 @@
 
 /* ---------- Tablet & mobile: hamburger navigation ---------- */
 @media (max-width: 1024px) {
-  .header {
-    top: -53px;
-  }
 
   .topBar {
     height: 53px;
@@ -264,7 +264,9 @@
 }
 
 @media (max-width: 640px) {
+
   .topBar {
+    height: 52px;
     padding: 0 20px;
     justify-content: flex-end;
   }
@@ -316,5 +318,181 @@
     right: 0;
     bottom: 0;
     z-index: 90;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .topBar {
+    height: 38px;
+  }
+
+  .logo img {
+    width: 116px;
+    height: 25px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+
+  .topBar {
+    height: 38px;
+    padding-right: 63px;
+  }
+
+  .topLink {
+    font-size: 15px;
+    line-height: 18px;
+  }
+
+  .mainBar {
+    height: 47px;
+    padding: 0 58px 0 70px;
+  }
+
+  .logo img {
+    width: 143px;
+    height: 31px;
+  }
+
+  .mainNav {
+    margin-left: 24px;
+    padding-top: 13px;
+  }
+
+  .mainLink {
+    font-size: 12px;
+  }
+
+  .mainList {
+    gap: 20px;
+  }
+}
+
+/*
+ * Large desktops (original ≥1701px band): 18px menu, 191×41 logo, 88px bar.
+ * The menu always stays on one row; the original wraps it at 1701–1847px.
+ */
+@media (min-width: 1701px) {
+  .topBar {
+    padding-top: 5px;
+    padding-right: 113.5px;
+  }
+
+  .topLink,
+  .mainLink {
+    letter-spacing: 0.27px;
+  }
+
+  .topSubmenu {
+    top: calc(100% + 15px);
+  }
+
+  .mainBar {
+    height: 88px;
+    padding: 0 119px 0 120px;
+  }
+
+  .logo img {
+    width: 191px;
+    height: 41px;
+  }
+
+  /* The original's menu column starts at a viewport-relative x (372px at 1920). */
+  .mainNav {
+    margin-left: calc(14.1vw - 210px);
+    align-items: flex-end;
+    padding-top: 0;
+    padding-bottom: 16px;
+  }
+
+  .headerActions {
+    padding-top: 13px;
+  }
+
+  .mainList {
+    gap: 40px;
+  }
+
+  .mainLink {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .mainLink .chevron {
+    margin-left: 9.7px;
+  }
+}
+
+/* Tamil menu labels are far longer: smaller text, and long labels may take two lines. */
+@media (min-width: 1025px) {
+  .mainNav:lang(ta) {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .mainList:lang(ta) {
+    gap: 14px;
+  }
+
+  .mainLink:lang(ta) {
+    font-size: 10.5px;
+    line-height: 1.25;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .mainLink:lang(ta) .chevron {
+    flex-shrink: 0;
+    margin-left: 5px;
+  }
+
+  .headerActions:lang(ta) {
+    flex-shrink: 0;
+    padding-left: 14px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .mainList:lang(ta) {
+    gap: 9px;
+  }
+
+  .mainLink:lang(ta) {
+    font-size: 9.5px;
+  }
+}
+
+@media (min-width: 1701px) {
+  .mainList:lang(ta) {
+    gap: 24px;
+  }
+
+  .mainLink:lang(ta) {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1901px) {
+  .mainList:lang(ta) {
+    gap: 28px;
+  }
+
+  .mainLink:lang(ta) {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .topBar:lang(ta) {
+    padding: 0 12px;
+  }
+
+  .topList:lang(ta) {
+    gap: 8px;
+  }
+
+  .topLink:lang(ta) {
+    font-size: 10.5px;
   }
 }

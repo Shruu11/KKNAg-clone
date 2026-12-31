@@ -5,8 +5,10 @@ import { useRef, useState } from "react";
 import { hero } from "@/data/home";
 import StatCounter from "./StatCounter";
 import styles from "./Hero.module.css";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function Hero() {
+  const { t } = useI18n();
   const videoRef = useRef(null);
   const [muted, setMuted] = useState(true);
 
@@ -19,7 +21,7 @@ export default function Hero() {
   };
 
   return (
-    <section className={styles.hero} aria-label="Introduction">
+    <section className={styles.hero} aria-label={t("hero.label")}>
       <video
         ref={videoRef}
         className={styles.video}
@@ -39,9 +41,9 @@ export default function Hero() {
         </h1>
         <ul className={styles.stats}>
           {hero.stats.map((stat) => (
-            <li key={stat.label} className={styles.stat}>
+            <li key={stat.id} className={styles.stat}>
               <StatCounter value={stat.value} suffix={stat.suffix} className={styles.number} />
-              <span className={styles.label}>{stat.label}</span>
+              <span className={styles.label}>{t(`hero.stats.${stat.id}`)}</span>
             </li>
           ))}
         </ul>
@@ -51,12 +53,12 @@ export default function Hero() {
         type="button"
         className={styles.mute}
         onClick={toggleMute}
-        aria-label="Toggle mute"
+        aria-label={t("hero.toggleMute")}
         aria-pressed={!muted}
       >
         <Image
           src={muted ? "/icons/volume-on.svg" : "/icons/volume-off.svg"}
-          alt={muted ? "Mute" : "Unmute"}
+          alt={t(muted ? "hero.mute" : "hero.unmute")}
           width={48}
           height={50}
         />

@@ -1,5 +1,5 @@
 .section {
-  padding: 79px 0 98px 137px;
+  padding: 79px 0 95px 137px;
   background: linear-gradient(rgb(173, 222, 255) 0%, rgb(41, 43, 106) 100%);
 }
 
@@ -225,5 +225,82 @@
   .next img {
     width: 28px;
     height: 28px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .section {
+    padding-bottom: 23px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding-bottom: 32px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .section {
+    padding: 34px 112px 35px 120px;
+  }
+
+  .carousel {
+    margin-top: 46px;
+  }
+
+  .card {
+    min-height: 389px;
+  }
+
+  .date {
+    margin-top: 19px;
+  }
+}
+
+/* Large desktops (original ≥1701px band): 366×292 thumbnails. */
+@media (min-width: 1701px) {
+  .section {
+    padding-bottom: 91px;
+    padding-left: 255px;
+  }
+
+  .viewport {
+    width: calc(100% - 391px);
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .title {
+    font-size: 22px;
+    line-height: 28.6px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1900px) {
+  /* The original keeps the title box's height when the font steps down to 18px. */
+  .title {
+    min-height: 57px;
+    font-size: 18px;
+    line-height: 23.4px;
+  }
+}
+
+/* Translated titles run longer than two lines; show them in full. */
+.title:is(:lang(mr), :lang(hi), :lang(ta)) {
+  display: block;
+  overflow: visible;
+  line-height: 1.45;
+}
+
+@media (max-width: 640px) {
+  .tab:lang(ta) {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 1.25;
   }
 }

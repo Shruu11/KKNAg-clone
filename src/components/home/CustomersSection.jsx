@@ -5,8 +5,10 @@ import SectionHeading from "@/components/common/SectionHeading";
 import { customerRows } from "@/data/customers";
 import LogoMarqueeRow from "./LogoMarqueeRow";
 import styles from "./CustomersSection.module.css";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function CustomersSection() {
+  const { t } = useI18n();
   // Shared step signal so the Previous/Next controls move both rows together.
   const [manualStep, setManualStep] = useState({ id: 0, dir: 0 });
   const step = (dir) => setManualStep((s) => ({ id: s.id + 1, dir }));
@@ -15,8 +17,8 @@ export default function CustomersSection() {
     <section className={styles.customers} aria-labelledby="customers-title">
       <SectionHeading
         id="customers-title"
-        eyebrow="Trusted By"
-        title="Our Esteemed Customers"
+        eyebrow={t("customers.eyebrow")}
+        title={t("customers.title")}
         align="center"
         className={styles.heading}
       />
@@ -28,10 +30,10 @@ export default function CustomersSection() {
 
       <div className={styles.controls}>
         <button type="button" onClick={() => step(-1)}>
-          Previous
+          {t("common.previous")}
         </button>
         <button type="button" onClick={() => step(1)}>
-          Next
+          {t("common.next")}
         </button>
       </div>
     </section>

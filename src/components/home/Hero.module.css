@@ -1,7 +1,10 @@
+/*
+ * Banner geometry follows the original's computed values band by band
+ * (kknag.com uses fixed breakpoints, not fluid sizing).
+ */
 .hero {
   position: relative;
-  /* Live desktop banner is approximately 820px tall including its top offset. */
-  height: 820px;
+  height: 803px;
   overflow: hidden;
   color: var(--white);
   background: #1e1e1e;
@@ -16,26 +19,26 @@
   object-fit: cover;
 }
 
+/* Original: .home-banner:after — #1E1E1E fading to transparent towards the top. */
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.3) 55%, rgba(0, 0, 0, 0.55) 100%);
+  background: linear-gradient(0deg, #1e1e1e 0%, rgba(30, 30, 30, 0) 100%);
 }
 
 .content {
   position: relative;
   z-index: 1;
-  padding-top: 112px;
+  padding: 190px 276px 0;
 }
 
 .title {
   font-family: var(--font-medium);
   font-size: 96px;
-  line-height: 57.6px;
+  line-height: 1.2;
   letter-spacing: normal;
   text-align: center;
   white-space: nowrap;
-  margin-top:105px;
 }
 
 .title em {
@@ -44,9 +47,10 @@
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: 14px;
-  margin-top: 140px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 55px;
+  padding: 0 21px;
+  margin-top: 221px;
 }
 
 .stat {
@@ -59,27 +63,26 @@
 .number {
   font-family: var(--font-light);
   font-size: 130px;
-  line-height: 130px;
+  line-height: 1;
   letter-spacing: 0.3px;
 }
 
 .label {
-  margin-top: 0;
   font-family: var(--font-light);
-  font-size: 20px;
-  line-height: 26px;
+  font-size: 32px;
+  line-height: 1.3;
   letter-spacing: 0.3px;
 }
 
+/* 60×60 button with 1px 6px padding around the 48×50 icon on the original. */
 .mute {
   position: absolute;
   z-index: 2;
   right: 36px;
-  bottom: 54px;
+  bottom: 70px;
   width: 48px;
   height: 50px;
   display: inline-flex;
-  border-radius: 8px;
 }
 
 .mute img {
@@ -87,21 +90,98 @@
   height: 100%;
 }
 
-/* Laptops (e.g. 1366px): the original scales the banner down slightly. */
-@media (max-width: 1399px) {
+@media (max-width: 1700px) {
+  .hero {
+    height: 595px;
+  }
+
+  .content {
+    padding-top: 112px;
+  }
+
+  .title {
+    font-size: 70px;
+  }
+
+  .stats {
+    margin-top: 164px;
+  }
+
+  .number {
+    font-size: 90px;
+  }
+
+  .label {
+    margin-top: 9px;
+    font-size: 24px;
+  }
+
+  .mute {
+    bottom: 55px;
+  }
+}
+
+@media (max-width: 1574px) {
+  .hero {
+    height: 611px;
+  }
+
+  .stats {
+    margin-top: 180px;
+  }
+}
+
+@media (max-width: 1536px) {
+  .content {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 1439px) {
   .hero {
     height: 599px;
   }
 
   .title {
-    font-size: 42px;
-    line-height: 50.4px;
+    font-size: 60px;
+  }
+}
+
+@media (max-width: 1300px) {
+  .hero {
+    height: 477px;
+  }
+
+  .content {
+    padding-top: 100px;
+  }
+
+  .title {
+    font-size: 50px;
+  }
+
+  .stats {
+    margin-top: 148px;
+  }
+
+  .number {
+    font-size: 70px;
+  }
+
+  .label {
+    margin-top: 13px;
+    font-size: 16px;
+  }
+
+  .mute {
+    bottom: 70px;
   }
 }
 
 @media (max-width: 1024px) {
   .hero {
-    height: 402px;
+    height: 456px;
   }
 
   .content {
@@ -110,75 +190,135 @@
 
   .title {
     font-size: 48px;
-    line-height: 57.6px;
   }
 
   .stats {
-    margin-top: 110px;
-    column-gap: 0;
+    margin-top: 157px;
+  }
+
+  .mute {
+    bottom: 5px;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero {
+    height: 426px;
+  }
+
+  .stats {
+    margin-top: 140px;
   }
 
   .number {
     font-family: var(--font-regular);
     font-size: 52px;
-    line-height: 52px;
+  }
+
+  .label {
+    margin-top: 8px;
+  }
+
+  .mute {
+    bottom: 5px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: 432px;
+  }
+
+  .stats {
+    column-gap: 72px;
+    padding: 0 29px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 402px;
+  }
+
+  .stats {
+    margin-top: 116px;
   }
 
   .label {
     margin-top: 2px;
-    font-size: 16px;
-    line-height: 20.8px;
   }
 
+  /* Original: 51×40 button, icon box 39×50 lifted 5px above it. */
   .mute {
-    right: 20px;
-    bottom: 20px;
-    width: 40px;
-    height: 40px;
+    right: 21px;
+    bottom: 15px;
+    width: 39px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    height: 381px;
+  }
+
+  .title {
+    font-size: 30.4px;
+  }
+
+  .stats {
+    margin-top: 116px;
   }
 }
 
 @media (max-width: 640px) {
   .hero {
-    height: 342px;
+    height: 404px;
   }
 
   .content {
-    padding-top: 80px;
-  }
-
-  .title {
-    font-size: 19.5px;
-    line-height: 24px;
+    padding-top: 82px;
   }
 
   .stats {
-    margin-top: 92px;
-    padding: 0 20px 0 18px;
-    grid-template-columns: auto auto auto;
-    justify-content: space-between;
+    margin-top: 110.5px;
+  }
+
+  .label {
+    margin-top: 0;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 500px) {
+  .hero {
+    height: 328px;
+  }
+
+  .title {
+    font-size: 19.2px;
+  }
+
+  .stats {
+    margin-top: 91px;
+    padding: 0 9px;
+    column-gap: 21.5px;
+    /* The middle counter is 20px wider than the outer two on the original. */
+    grid-template-columns:
+      calc((100% - 63px) / 3)
+      calc((100% - 63px) / 3 + 20px)
+      calc((100% - 63px) / 3);
   }
 
   .number {
     font-size: 44px;
-    line-height: 46px;
     white-space: nowrap;
   }
+}
 
-  .label {
-    max-width: 80px;
-    font-size: 12px;
-    line-height: 14px;
-  }
-
-  .stat:nth-child(2) .label {
-    max-width: none;
-  }
-
-  .mute {
-    right: 21px;
-    bottom: 20px;
-    width: 40px;
-    height: 40px;
+@media (max-width: 425px) {
+  .hero {
+    height: 342px;
   }
 }

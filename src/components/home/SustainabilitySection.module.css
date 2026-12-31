@@ -225,3 +225,168 @@
     margin-top: 12px;
   }
 }
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .section {
+    min-height: 677px;
+  }
+}
+
+@media (max-width: 640px) {
+  .features {
+    margin-top: 33px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .section {
+    min-height: 570px;
+  }
+
+  .left {
+    width: 550px;
+  }
+}
+
+@media (min-width: 1281px) and (max-width: 1399px) {
+  .links {
+    margin-top: 58px;
+  }
+}
+
+/* Desktop (verified against the original at 1440px). */
+@media (min-width: 1400px) {
+  .section {
+    padding: 93px 76px 50px 144px;
+  }
+
+  .links {
+    margin-top: 50px;
+  }
+
+  .link {
+    padding-top: 5px;
+  }
+
+  .features {
+    margin-top: 189px;
+  }
+}
+
+/* Large desktops (original ≥1701px band). */
+@media (min-width: 1701px) {
+  .section {
+    padding: 57px 67px 69px 144px;
+  }
+
+  .left {
+    width: 543px;
+  }
+
+  .heading {
+    line-height: 1.13;
+  }
+
+  .links {
+    max-width: 397px;
+    margin-top: 72px;
+  }
+
+  .link {
+    padding: 0 20px 31px 0;
+    font-size: 33px;
+    line-height: 42.9px;
+  }
+
+  .links li + li .link {
+    padding-top: 30px;
+  }
+
+  .link img {
+    width: 49px;
+    height: 49px;
+  }
+
+  .features {
+    gap: 27px;
+    margin-top: 267px;
+  }
+
+  .feature:first-child {
+    width: 292px;
+  }
+
+  .feature:last-child {
+    width: 362px;
+  }
+
+  .icon {
+    height: 60px;
+  }
+
+  .featureTitle {
+    margin-top: 40px;
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .featureText {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 24.8px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1900px) {
+  .section {
+    padding-top: 47px;
+    padding-right: 34px;
+    padding-bottom: 106px;
+  }
+
+  .links {
+    margin-top: 67px;
+  }
+
+  /* Fluid like the original (491px at 1760, 516px at 1835). */
+  .left {
+    width: calc(33.33vw - 95.9px);
+  }
+
+  .features {
+    margin-top: 251px;
+  }
+
+  .link {
+    font-size: 28px;
+    line-height: 36.4px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1749px) {
+  .section {
+    padding-top: 53px;
+  }
+
+  .left {
+    width: 480px;
+  }
+
+  .heading {
+    font-size: 50px;
+  }
+}
+
+/* From ~1890px the heading needs one line fewer; the centred feature row rises with it. */
+@media (min-width: 1890px) and (max-width: 1900px) {
+  .features {
+    margin-top: 221px;
+  }
+}
+
+/* Keep the long Tamil heading clear of the leaves. */
+@media (min-width: 1025px) {
+  .heading:lang(ta) > span:last-child {
+    font-size: 0.6em;
+  }
+}

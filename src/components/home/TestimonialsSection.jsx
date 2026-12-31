@@ -10,18 +10,22 @@ import { testimonials } from "@/data/home";
 import useCarousel from "@/lib/useCarousel";
 import usePerView from "@/lib/usePerView";
 import styles from "./TestimonialsSection.module.css";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /**
  * Quote carousel with a customer-logo strip as its pager.
  * Rendered on the paper-texture background shared with the affiliations strip (children).
  */
 export default function TestimonialsSection({ children }) {
+  const { t } = useI18n();
   const { items } = testimonials;
-  const { index, goTo, pauseHandlers } = useCarousel(items.length, { interval: 7000 });
+  const { index, goTo, pauseHandlers } = useCarousel(items.length);
   const [expanded, setExpanded] = useState(null);
-  const logosPerView = usePerView(6, { 640: 4.5, 1024: 6 });
+  const logosPerView = usePerView(5, { 639: 4 });
   const item = items[index];
-  const isExpanded = expanded === index && item.full;
+  const isExpanded = expanded === index && item.hasFull;
+  const nameOf = (entry) => entry.name ?? t("testimonials.companyRepresentative");
+  const itemKey = `testimonials.items.${item.id}`;
   const logoOffset = Math.max(0, Math.min(index - Math.floor(logosPerView) + 1, items.length - logosPerView));
 
   const select = (i) => {
@@ -35,38 +39,38 @@ export default function TestimonialsSection({ children }) {
         <div className={styles.intro}>
           <SectionHeading
             id="testimonials-title"
-            eyebrow={testimonials.eyebrow}
-            title={testimonials.title}
+            eyebrow={t("testimonials.eyebrow")}
+            title={t("testimonials.title")}
             className={styles.heading}
           />
-          <ButtonLink href={testimonials.cta.href} className={styles.cta}>
-            {testimonials.cta.label}
+          <ButtonLink href={testimonials.href} className={styles.cta}>
+            {t("testimonials.cta")}
           </ButtonLink>
         </div>
 
         <div className={styles.slider}>
           <figure key={index} className={styles.quote} aria-live="polite">
-            <blockquote className={styles.text}>{isExpanded ? item.full : item.excerpt}</blockquote>
-            {item.full && (
+            <blockquote className={styles.text}>{t(`${itemKey}.${isExpanded ? "full" : "excerpt"}`)}</blockquote>
+            {item.hasFull && (
               <button
                 type="button"
                 className={styles.readMore}
                 aria-expanded={Boolean(isExpanded)}
                 onClick={() => setExpanded(isExpanded ? null : index)}
               >
-                {isExpanded ? "Read Less" : "Read More"}
+                {t(isExpanded ? "common.readLess" : "common.readMore")}
               </button>
             )}
             <figcaption className={styles.author}>
-              <span className={styles.name}>{item.name}</span>
-              {item.role && <span className={styles.role}>{item.role}</span>}
+              <span className={styles.name}>{nameOf(item)}</span>
+              {item.name && <span className={styles.role}>{t(`${itemKey}.role`)}</span>}
             </figcaption>
           </figure>
 
-          <CircleArrowButton label="Next testimonial" onClick={() => select(index + 1)} className={styles.next} />
+          <CircleArrowButton label={t("testimonials.next")} onClick={() => select(index + 1)} className={styles.next} />
 
           <div className={styles.pager}>
-            <button type="button" className={styles.pagerPrev} aria-label="Previous" onClick={() => select(index - 1 + items.length)}>
+            <button type="button" className={styles.pagerPrev} aria-label={t("common.previous")} onClick={() => select(index - 1 + items.length)}>
               <ArrowLeftSmall />
             </button>
             <div className={styles.pagerViewport}>
@@ -74,22 +78,22 @@ export default function TestimonialsSection({ children }) {
                 className={styles.pagerTrack}
                 style={{ transform: `translateX(calc(${-logoOffset} * 100% / ${logosPerView}))` }}
               >
-                {items.map((t, i) => (
-                  <li key={t.name} className={styles.pagerItem} style={{ flexBasis: `calc(100% / ${logosPerView})` }}>
+                {items.map((entry, i) => (
+                  <li key={entry.id} className={styles.pagerItem} style={{ flexBasis: `calc(100% / ${logosPerView})` }}>
                     <button
                       type="button"
                       className={`${styles.logo} ${i === index ? styles.logoActive : ""}`}
-                      aria-label={`Show testimonial from ${t.name}`}
+                      aria-label={t("testimonials.showFrom", { name: nameOf(entry) })}
                       aria-current={i === index ? "true" : undefined}
                       onClick={() => select(i)}
                     >
-                      <Image src={t.logo.src} alt={t.logo.alt} width={104} height={53} />
+                      <Image src={entry.logo.src} alt={entry.logo.alt} width={104} height={53} />
                     </button>
                   </li>
                 ))}
               </ul>
             </div>
-            <button type="button" className={styles.pagerNext} aria-label="Next" onClick={() => select(index + 1)}>
+            <button type="button" className={styles.pagerNext} aria-label={t("common.next")} onClick={() => select(index + 1)}>
               <ArrowRightSmall />
             </button>
           </div>

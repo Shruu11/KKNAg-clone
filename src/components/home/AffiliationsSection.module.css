@@ -72,3 +72,56 @@
     height: 68px;
   }
 }
+
+/* Desktop: logos run edge to edge across the content width, as on the original. */
+@media (min-width: 1400px) {
+  .affiliations {
+    margin-top: 60px;
+  }
+
+  .grid {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* Large desktops (original ≥1701px band). */
+@media (min-width: 1701px) {
+  .affiliations {
+    margin-top: 139px;
+    padding: 0 200px 0 263px;
+  }
+
+  .title {
+    font-size: 64px;
+    line-height: 72.32px;
+  }
+
+  .grid img {
+    width: 194px;
+    height: 82px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1900px) {
+  .affiliations {
+    padding: 0 200px;
+  }
+
+  .grid img {
+    width: 191px;
+    height: 81px;
+  }
+
+  .title {
+    font-size: 52.8px;
+    line-height: 59.664px;
+  }
+}
+
+@media (min-width: 1701px) and (max-width: 1749px) {
+  .title {
+    font-size: 54.4px;
+    line-height: 61.472px;
+  }
+}

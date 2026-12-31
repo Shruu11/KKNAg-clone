@@ -4,40 +4,42 @@ import { useState } from "react";
 import { mainMenu } from "@/data/navigation";
 import { ChevronDown } from "@/components/common/Icons";
 import styles from "./MobileNav.module.css";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Full-width white vertical menu shown below the header when the hamburger is open. */
 export default function MobileNav({ id, onNavigate }) {
+  const { t } = useI18n();
   const [expanded, setExpanded] = useState(null);
 
   return (
-    <nav id={id} aria-label="Mobile Menu" className={styles.panel}>
+    <nav id={id} aria-label={t("header.mobileMenu")} className={styles.panel}>
       <ul>
         {mainMenu.map((item) => {
-          const isOpen = expanded === item.label;
+          const isOpen = expanded === item.key;
           return (
-            <li key={item.label} className={styles.item}>
+            <li key={item.key} className={styles.item}>
               <div className={styles.row}>
                 {item.children ? (
                   <button
                     type="button"
                     className={styles.label}
                     aria-expanded={isOpen}
-                    onClick={() => setExpanded(isOpen ? null : item.label)}
+                    onClick={() => setExpanded(isOpen ? null : item.key)}
                   >
-                    {item.label}
+                    {t(`nav.${item.key}`)}
                   </button>
                 ) : (
                   <a className={styles.label} href={item.href} onClick={onNavigate}>
-                    {item.label}
+                    {t(`nav.${item.key}`)}
                   </a>
                 )}
                 {item.children && (
                   <button
                     type="button"
                     className={styles.toggle}
-                    aria-label={`${isOpen ? "Close" : "Open"} submenu of ${item.label}`}
+                    aria-label={t(isOpen ? "header.closeSubmenu" : "header.openSubmenu", { name: t(`nav.${item.key}`) })}
                     aria-expanded={isOpen}
-                    onClick={() => setExpanded(isOpen ? null : item.label)}
+                    onClick={() => setExpanded(isOpen ? null : item.key)}
                   >
                     <ChevronDown size={14} className={isOpen ? styles.flipped : ""} />
                   </button>
@@ -48,7 +50,7 @@ export default function MobileNav({ id, onNavigate }) {
                   {item.children.map((child) => (
                     <li key={child.href}>
                       <a href={child.href} onClick={onNavigate}>
-                        {child.label}
+                        {t(`nav.${child.key}`)}
                       </a>
                     </li>
                   ))}

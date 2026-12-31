@@ -1,123 +1,122 @@
+// `key` names the label in src/messages/*.json, under "nav".
 const SITE = "https://kknag.com";
 
 export const topMenu = [
-  { label: "Careers", href: `${SITE}/careers/` },
-  { label: "Contact Us", href: `${SITE}/contact-us/` },
+  { key: "careers", href: `${SITE}/careers/` },
+  { key: "contactUs", href: `${SITE}/contact-us/` },
   {
-    label: "Our Portals",
+    key: "ourPortals",
     children: [
-      { label: "IT Service Desk", href: "https://itservicedesk.kknag.com:4489/", external: true },
-      { label: "Mould Sanction System", href: "https://mouldsanction.kknag.com/login", external: true },
-      { label: "PISF", href: `${SITE}/pisf/` },
+      { key: "itServiceDesk", href: "https://itservicedesk.kknag.com:4489/", external: true },
+      { key: "mouldSanction", href: "https://mouldsanction.kknag.com/login", external: true },
+      { key: "pisf", href: `${SITE}/pisf/` },
     ],
   },
   {
-    label: "Resources",
+    key: "resources",
     children: [
-      { label: "Blogs", href: `${SITE}/blogs/` },
-      { label: "Case Studies", href: `${SITE}/case-studies/` },
-      { label: "Download Centre", href: `${SITE}/download-centre/` },
+      { key: "blogs", href: `${SITE}/blogs/` },
+      { key: "caseStudies", href: `${SITE}/case-studies/` },
+      { key: "downloadCentre", href: `${SITE}/download-centre/` },
     ],
   },
 ];
 
 export const mainMenu = [
   {
-    label: "About Us",
+    key: "aboutUs",
     children: [
-      { label: "From the CMD’s Desk", href: `${SITE}/cmds-desk/` },
-      { label: "Company Overview", href: `${SITE}/company-overview/` },
-      { label: "Our Journey", href: `${SITE}/our-journey/` },
-      { label: "Culture and Leadership", href: `${SITE}/culture-and-leadership/` },
-      { label: "Our Customers", href: `${SITE}/our-customers/` },
-      { label: "Corporate Social Responsibility", href: `${SITE}/csr-activities/` },
+      { key: "cmdsDesk", href: `${SITE}/cmds-desk/` },
+      { key: "companyOverview", href: `${SITE}/company-overview/` },
+      { key: "ourJourney", href: `${SITE}/our-journey/` },
+      { key: "cultureLeadership", href: `${SITE}/culture-and-leadership/` },
+      { key: "ourCustomers", href: `${SITE}/our-customers/` },
+      { key: "csr", href: `${SITE}/csr-activities/` },
     ],
   },
-  { label: "The Thermocole Story", href: `${SITE}/the-thermocole-story/` },
+  { key: "thermocoleStory", href: `${SITE}/the-thermocole-story/` },
   {
-    label: "Products",
+    key: "products",
     children: [
-      { label: "Expanded Polypropylene (EPP)", href: `${SITE}/epp-expanded-polypropylene/` },
-      { label: "Expanded Polystyrene (EPS)", href: `${SITE}/eps-expanded-polystyrene/` },
-      { label: "Rotomould", href: `${SITE}/rotational-moulding/` },
-    ],
-  },
-  {
-    label: "Services",
-    children: [
-      { label: "End-to-End Solutions", href: `${SITE}/end-to-end-solutions/` },
-      { label: "Value Engineering", href: `${SITE}/value-engineering/` },
-      { label: "Assembly Services", href: `${SITE}/assembly-services/` },
+      { key: "epp", href: `${SITE}/epp-expanded-polypropylene/` },
+      { key: "eps", href: `${SITE}/eps-expanded-polystyrene/` },
+      { key: "rotomould", href: `${SITE}/rotational-moulding/` },
     ],
   },
   {
-    label: "Sustainability Initiatives",
+    key: "services",
     children: [
-      { label: "Lean and Green", href: `${SITE}/lean-and-green/` },
-      { label: "RecyCole", href: `${SITE}/recycole/` },
+      { key: "endToEnd", href: `${SITE}/end-to-end-solutions/` },
+      { key: "valueEngineering", href: `${SITE}/value-engineering/` },
+      { key: "assemblyServices", href: `${SITE}/assembly-services/` },
+    ],
+  },
+  {
+    key: "sustainability",
+    children: [
+      { key: "leanGreen", href: `${SITE}/lean-and-green/` },
+      { key: "recycole", href: `${SITE}/recycole/` },
     ],
   },
 ];
 
 export const contactHref = `${SITE}/contact-us/`;
 
-export const languages = ["EN", "HI", "MR", "TA"];
-
 export const footerColumns = [
   {
-    title: "About Us",
+    key: "aboutUs",
     links: [
-      { label: "Company Overview", href: `${SITE}/company-overview/` },
-      { label: "Our Journey", href: `${SITE}/our-journey/` },
-      { label: "Our Customers", href: `${SITE}/our-customers/` },
-      { label: "CSR Initiatives", href: `${SITE}/csr-activities/` },
-      { label: "Sustainability - RecyCole", href: `${SITE}/recycole/` },
-      { label: "Contact Us", href: `${SITE}/contact-us/` },
+      { key: "companyOverview", href: `${SITE}/company-overview/` },
+      { key: "ourJourney", href: `${SITE}/our-journey/` },
+      { key: "ourCustomers", href: `${SITE}/our-customers/` },
+      { key: "csrInitiatives", href: `${SITE}/csr-activities/` },
+      { key: "sustainabilityRecycole", href: `${SITE}/recycole/` },
+      { key: "contactUs", href: `${SITE}/contact-us/` },
     ],
   },
   {
-    title: "Products",
+    key: "products",
     links: [
-      { label: "Expanded Polypropylene (EPP)", href: `${SITE}/epp-expanded-polypropylene/` },
-      { label: "Expanded Polystyrene (EPS)", href: `${SITE}/eps-expanded-polystyrene/` },
-      { label: "Rotomoulding", href: `${SITE}/rotational-moulding/` },
+      { key: "epp", href: `${SITE}/epp-expanded-polypropylene/` },
+      { key: "eps", href: `${SITE}/eps-expanded-polystyrene/` },
+      { key: "rotomoulding", href: `${SITE}/rotational-moulding/` },
     ],
   },
   {
-    title: "Industries",
+    key: "industries",
     links: [
-      { label: "Automotive", href: `${SITE}/epp-automotive/` },
-      { label: "Drone", href: `${SITE}/foam-drone-components-protective-packaging/` },
-      { label: "Agriculture", href: `${SITE}/rotomoulding-for-agriculture/` },
-      { label: "EPP Dunnage", href: `${SITE}/epp-dunnage-packaging/` },
+      { key: "automotive", href: `${SITE}/epp-automotive/` },
+      { key: "drone", href: `${SITE}/foam-drone-components-protective-packaging/` },
+      { key: "agriculture", href: `${SITE}/rotomoulding-for-agriculture/` },
+      { key: "eppDunnage", href: `${SITE}/epp-dunnage-packaging/` },
     ],
   },
   {
-    title: "Services",
+    key: "services",
     links: [
-      { label: "End-to-End Solutions", href: `${SITE}/end-to-end-solutions/` },
-      { label: "Value Engineering", href: `${SITE}/value-engineering/` },
-      { label: "Assembly Services", href: `${SITE}/assembly-services/` },
-      { label: "Custom Mould Manufacturing", href: `${SITE}/custom-mould-manufacturer/` },
+      { key: "endToEnd", href: `${SITE}/end-to-end-solutions/` },
+      { key: "valueEngineering", href: `${SITE}/value-engineering/` },
+      { key: "assemblyServices", href: `${SITE}/assembly-services/` },
+      { key: "customMould", href: `${SITE}/custom-mould-manufacturer/` },
     ],
   },
   {
-    title: "Resources",
+    key: "resources",
     links: [
-      { label: "Blogs", href: `${SITE}/blogs/` },
-      { label: "Case Studies", href: `${SITE}/case-studies/` },
-      { label: "Download Centre", href: `${SITE}/download-centre/` },
+      { key: "blogs", href: `${SITE}/blogs/` },
+      { key: "caseStudies", href: `${SITE}/case-studies/` },
+      { key: "downloadCentre", href: `${SITE}/download-centre/` },
     ],
   },
   {
-    title: "Quick Links",
+    key: "quickLinks",
     links: [
-      { label: "Annual Returns", href: `${SITE}/wp-content/uploads/2024/10/K-K-Nag_Form_MGT_7_for-DSC.pdf` },
-      { label: "CSR Policy", href: `${SITE}/wp-content/uploads/2024/10/K.-K.-Nag-CSR-Policy.pdf` },
-      { label: "PISF Submission", href: `${SITE}/pisf-application/` },
-      { label: "PISF Tracker", href: `${SITE}/pisf-tracker/` },
-      { label: "Privacy Policy", href: `${SITE}/privacy-policy/` },
-      { label: "Terms & Conditions", href: `${SITE}/terms-and-conditions/` },
+      { key: "annualReturns", href: `${SITE}/wp-content/uploads/2024/10/K-K-Nag_Form_MGT_7_for-DSC.pdf` },
+      { key: "csrPolicy", href: `${SITE}/wp-content/uploads/2024/10/K.-K.-Nag-CSR-Policy.pdf` },
+      { key: "pisfSubmission", href: `${SITE}/pisf-application/` },
+      { key: "pisfTracker", href: `${SITE}/pisf-tracker/` },
+      { key: "privacyPolicy", href: `${SITE}/privacy-policy/` },
+      { key: "terms", href: `${SITE}/terms-and-conditions/` },
     ],
   },
 ];
